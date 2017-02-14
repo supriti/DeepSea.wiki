@@ -8,18 +8,18 @@ Welcome to the DeepSea wiki!
   
 ## Available Role ##
 Deepsea provides a default “ganesha” role.
-Its possible to create your own [custom roles](#Custom roles#) for more flexibility.
+Its possible to create your own [custom roles](Custom roles) for more flexibility.
 
 ## Configuration file ##
 NFS-Ganesha requires a (configuration file)[https://github.com/nfs-ganesha/nfs-ganesha/wiki/Configurationfile] It contains at the least a Export and FSAL Block. 
 
 Deepsea provides a default ganesha configuration file, /srv/salt/ceph/ganesha/files/ganesha.conf.j2. 
 This supports both Ceph and RGW FSAL. The conf file is populated with proper ganesha keyrings at deployment time. 
-Users can either modify the given ganesha.conf.j2 file or add {{[custom_role]#Custom roles#)}}.conf.j2 file. 
+Users can either modify the given ganesha.conf.j2 file or add {{[custom_role](Custom roles)}}.conf.j2 file. 
 
 ## Keyrings ##
 NFS-Ganesha requires keyring to authenticate with libcephfs and librgw. 
 The default ganesha keyring file at /srv/salt/ceph/ganesha/files/ganesha.j2.
-Users can either modify existing keyring or add {{[custom_role]#Custom roles#)}}.j2. 
+Users can either modify existing keyring or add {{[custom_role](Custom roles)}}.j2. 
 
 ## Custom roles ###
