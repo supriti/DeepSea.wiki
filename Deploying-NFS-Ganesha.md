@@ -13,12 +13,12 @@ Its possible to create your own [custom roles](#custom-roles#) for more flexibil
 NFS-Ganesha requires a (configuration file)[https://github.com/nfs-ganesha/nfs-ganesha/wiki/Configurationfile].
 Deepsea provides a default ganesha configuration file, /srv/salt/ceph/ganesha/files/ganesha.conf.j2. 
 This supports both Ceph and RGW FSAL. The conf file is populated with proper ganesha keyrings at deployment time. 
-Users can either modify the given ganesha.conf.j2 file or add {{[custom_role](#custom-roles#)}}.conf.j2 file. 
+Users can either modify the given ganesha.conf.j2 file or add {{[custom_role](#custom-roles)}}.conf.j2 file. 
 
 ## Keyrings ##
 NFS-Ganesha requires proper keyring to authenticate with libcephfs and librgw. 
 The default ganesha keyring file is present at /srv/salt/ceph/ganesha/files/ganesha.j2.
-Users can either modify existing keyring or add {{[custom_role](#Custom roles#)}}.j2. 
+Users can either modify existing keyring or add {{[custom_role](#custom-roles)}}.j2. 
 
 ## Ganesha + RGW FSAL ##
 NFS-Ganesha RGW FSAL requires S3 user id, access key and secret access key. 
