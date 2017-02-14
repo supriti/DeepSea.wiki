@@ -22,14 +22,49 @@ NFS-Ganesha requires keyring to authenticate with libcephfs and librgw.
 The default ganesha keyring file at /srv/salt/ceph/ganesha/files/ganesha.j2.
 Users can either modify existing keyring or add {{[custom_role](#Custom roles#)}}.j2. 
 
-## Setting up Ganesha server ##
-* After stage 1, assign ganesha role in /srv/pillar/ceph/proposal/policy.cfg 
-* Run stage 2-4. Ganesha is part of stage 4. 
-* If both rgw and mds are up and running, the ganesha server will export both FSAL.
-* If you are trying to export RGW FSAL, you also need to provied user list of RGW authentication. 
-  It can be provided in rgw.sls file. The only prerequiste is that ganesha requires for rgw. 
+## Ganesha + RGW FSAL ##
+NFS-Ganesha RGW FSAL requires S3 user id, access key and secret access key. 
+Refer to rgw.sls.example on how to add these fields. 
+
+Ganesha role requires a corresponding rgw role with userlist to be present at rgw.sls
+For custom role, ganesha custom role and rgw custom role must be same. 
 
 ## Custom roles ###
-In case users want to custom roles
+To use custom roles
 * Define your custom conf file and custom keyring
-* For rgw provide the user name 
+* Define the custom name in ganesha_configurations 
+* To use with rgw, define similar custom name in rgw_configurations in rgw.sls 
+
+### Deploying Ganesha server ##
+1. After stage 1, assign ganesha or custom roles in /srv/pillar/ceph/proposal/policy.cfg
+2. Run stage 2-4. Ganesha is part of stage 4. 
+3. If both mds and rgw roles are running, NFS-Ganesha will export both FSALs.
+4. Refer to the table to understand what the end NFS-Ganesha server will contain. 
+
+### Debugging ###
+NFS-Ganesha service is started with log file, /etc/sysconfig/ganesha
+The log files are written at /var/log/ganesha.log 
+By default the log level is set to "NIV_CRIT". 
+In case of more verbosity, NIV_DEBUG and NIV_FULL_DEBUG can be used.
+
+Colons can be used to align columns.
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
+There must be at least 3 dashes separating each header cell.
+The outer pipes (|) are optional, and you don't need to make the 
+raw Markdown line up prettily. You can also use inline Markdown.
+
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
+
+
+
+
+
