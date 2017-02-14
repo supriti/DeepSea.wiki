@@ -29,8 +29,10 @@ Refer to example file: /srv/pillar/ceph/rgw.sls.example.
 ### Custom roles ###
 To create a custom ganesha role (e.g. silver)
 * Define ganesha_configurations in rgw.sls
+
     ``` 
      ganesha_configurations:
+
       - silver
      ```
 * Add file, silver.conf.j2 and silver.j2 under /srv/salt/ceph/ganesha/files.
