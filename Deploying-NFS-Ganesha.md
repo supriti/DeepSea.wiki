@@ -1,4 +1,4 @@
-# NFS-Ganesha #
+## NFS-Ganesha ##
 [NFS-Ganesha](https://github.com/nfs-ganesha/nfs-ganesha/) is a user-mode file server for NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2). It supports various File System Abstraction Layers (FSAL). Deepsea supports deployment of NFS-Ganesha for Ceph and RGW FSAL. 
 
 ## Prerequisite ##
@@ -7,7 +7,7 @@
   
 ## Available Role ##
 Deepsea provides a default “ganesha” role.
-Its possible to create your own [custom roles](#custom-roles) for more flexibility.
+It's possible to create your own [custom roles](#custom-roles) for more flexibility.
 
 ## Configuration file ##
 NFS-Ganesha requires a (configuration file)[https://github.com/nfs-ganesha/nfs-ganesha/wiki/Configurationfile].
@@ -26,20 +26,24 @@ It can be provided in the file /srv/pillar/ceph/rgw.sls.
 Refer to example file: /srv/pillar/ceph/rgw.sls.example. 
 
 ## Custom roles ###
-To use custom roles
-* Define your custom configuration and keyring file.
-* Define the custom role name in ganesha_configurations 
-* To use with rgw, define similar custom name in rgw_configurations in rgw.sls 
+To create a custom ganesha role (e.g. silver)
+* Define ganesha_configurations in rgw.sls
+    ganesha_configurations:
+      - silver
+* Add file, silver.conf.j2 and silver.j2 under /srv/salt/ceph/ganesha/files.
+* If you want to use this custom role "silver" with rgw configurations, define
+    rgw_configurations:
+     silver:
+      users:
+      - { uid: "demo", name: "Demo", email: "demo@demo.nil" }
 
 ### Deploying Ganesha server ##
 1. After stage 1, assign ganesha or custom roles in /srv/pillar/ceph/proposal/policy.cfg
 2. Run stage 2-4. Ganesha is part of stage 4. 
-3. If both mds and rgw roles are running, NFS-Ganesha will export both FSALs.
 
 ### Examples ###
-* Demo 
-If you are looking just to give ganesha a try, run the default role.
-Add users in rgw.sls. That will end up in ganesha.conf 
+* Default Ganesha
+  
 
 * NFS-Ganesha serve with CephFS and RGW on different nodes
 Define custom role, ganesha_cephfs and ganesha_rgw
