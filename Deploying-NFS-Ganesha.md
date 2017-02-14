@@ -1,32 +1,32 @@
-## NFS-Ganesha ##
+### NFS-Ganesha ###
 [NFS-Ganesha](https://github.com/nfs-ganesha/nfs-ganesha/) is a user-mode file server for NFS. It supports various File System Abstraction Layers (FSAL). Deepsea supports deployment of NFS-Ganesha for Ceph and RGW FSAL. 
 
-## Prerequisite ##
+### Prerequisite ###
 * NFS-Ganesha version 2.5-dev7 or higher.
 * An active mds or rgw in ceph cluster.
   
-## Available Role ##
+### Available Role ###
 Deepsea provides a default “ganesha” role.
 It's possible to create your own [custom roles](#custom-roles) for more flexibility.
 
-## Configuration file ##
+### Configuration file ###
 NFS-Ganesha requires a 
 [configuration file](https://github.com/nfs-ganesha/nfs-ganesha/wiki/Configurationfile/).
 Deepsea provides a default ganesha configuration file, /srv/salt/ceph/ganesha/files/ganesha.conf.j2. 
 This supports both Ceph and RGW FSAL. The conf file is populated with proper ganesha keyrings at deployment time. 
 Users can either modify the given ganesha.conf.j2 file or add {{[custom_role](#custom-roles)}}.conf.j2 file. 
 
-## Keyrings ##
+### Keyrings ###
 NFS-Ganesha requires proper keyring to authenticate with libcephfs and librgw. 
 The default ganesha keyring file is present at /srv/salt/ceph/ganesha/files/ganesha.j2.
 Users can either modify existing keyring or add {{[custom_role](#custom-roles)}}.j2. 
 
-## Ganesha + RGW FSAL ##
+### Ganesha + RGW FSAL ###
 NFS-Ganesha RGW FSAL requires S3 user id, access key and secret access key. 
 It can be provided in the file /srv/pillar/ceph/rgw.sls. 
 Refer to example file: /srv/pillar/ceph/rgw.sls.example. 
 
-## Custom roles ###
+### Custom roles ###
 To create a custom ganesha role (e.g. silver)
 * Define ganesha_configurations in rgw.sls
     ``` 
@@ -35,12 +35,14 @@ To create a custom ganesha role (e.g. silver)
      ```
 * Add file, silver.conf.j2 and silver.j2 under /srv/salt/ceph/ganesha/files.
 * If you want to use this custom role "silver" with rgw configurations, define
+   
    ``` 
    rgw_configurations:
      silver:
       users:
       - { uid: "demo", name: "Demo", email: "demo@demo.nil" }
     ``` 
+
 ### Deploying Ganesha server ##
 1. After stage 1, assign ganesha or custom roles in /srv/pillar/ceph/proposal/policy.cfg
 2. In case of custom roles, provide the correct config and keyring file. 
