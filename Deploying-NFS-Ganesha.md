@@ -7,7 +7,7 @@
   
 ## Available Role ##
 Deepsea provides a default “ganesha” role.
-Its possible to create your own [custom roles](#Custom-roles#) for more flexibility.
+Its possible to create your own [custom roles](#custom-roles#) for more flexibility.
 
 ## Configuration file ##
 NFS-Ganesha requires a (configuration file)[https://github.com/nfs-ganesha/nfs-ganesha/wiki/Configurationfile].
