@@ -35,11 +35,12 @@ To create a custom ganesha role (e.g. silver)
      ```
 * Add file, silver.conf.j2 and silver.j2 under /srv/salt/ceph/ganesha/files.
 * If you want to use this custom role "silver" with rgw configurations, define
+   ``` 
    rgw_configurations:
      silver:
       users:
       - { uid: "demo", name: "Demo", email: "demo@demo.nil" }
-
+    ``` 
 ### Deploying Ganesha server ##
 1. After stage 1, assign ganesha or custom roles in /srv/pillar/ceph/proposal/policy.cfg
 2. In case of custom roles, provide the correct config and keyring file. 
