@@ -1,5 +1,5 @@
 ## NFS-Ganesha ##
-[NFS-Ganesha](https://github.com/nfs-ganesha/nfs-ganesha/) is a user-mode file server for NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2). It supports various File System Abstraction Layers (FSAL). Deepsea supports deployment of NFS-Ganesha for Ceph and RGW FSAL. 
+[NFS-Ganesha](https://github.com/nfs-ganesha/nfs-ganesha/) is a user-mode file server for NFS. It supports various File System Abstraction Layers (FSAL). Deepsea supports deployment of NFS-Ganesha for Ceph and RGW FSAL. 
 
 ## Prerequisite ##
 * NFS-Ganesha version 2.5-dev7 or higher.
@@ -39,30 +39,30 @@ To create a custom ganesha role (e.g. silver)
 
 ### Deploying Ganesha server ##
 1. After stage 1, assign ganesha or custom roles in /srv/pillar/ceph/proposal/policy.cfg
-2. Run stage 2-4. Ganesha is part of stage 4. 
+2. In case of custom roles, provide the correct config and keyring file. 
+2. Run stage 2-4. Ganesha is run as part of stage 4.  
 
 ### Examples ###
-* Default Ganesha
+* Ganesha role with both Ceph and RGW on same node.
+  - Assign roles: ganesha,rgw and mds to nodes in cluster. 
+  - Define [rgw users](#custom-roles)
+  - Run the stages upto 4. 
+  You should see ganesha server running on single node with both FSALs.
   
-
-* NFS-Ganesha serve with CephFS and RGW on different nodes
-Define custom role, ganesha_cephfs and ganesha_rgw
-add the conf files such that ganesha_cephfs contains only cephfs
-add ganesha_rgw contains only rgw. Again sepcify ganesha_configuraitons and rgw_configurations
-assign to different nodes the roles 
+* NFS-Ganesha server with CephFS and RGW on different nodes
+  - Assign custom roles, ganesha_cephfs and ganesha_rgw to nodes. 
+  - Add new conf file, ganesha_cephfs.conf.j2 and ganesha_rgw.conf.j2,
+    with their respective FSALs.
+  - Add keyring file, ganesha_cephfs.j2 and ganesha_rgw.j2 
+  - Update rgw.sls to reflect new ganesha_configuraitons and rgw_configurations  
+  - Run the stages upto 4
+  
+  You should see two different ganesha servers running on different nodes. 
 
 * Custom RGW and Ganesha roles 
-In case you have different set of rgw users and want to run ganesha with different
-rgw_configurations:
-- silver
-- gold
-
-ganesha_configuraitons:
-- silver
-- gold 
-
-custom roles : silver.conf.j2 and silver.j2 and gold.conf.j2 
-
+  In case you want to run ganesha server for different users on different nodes,
+  you can define custom ganesha roles and respective rgw roles 
+  
 ### Debugging ###
 NFS-Ganesha service is started with log file, /etc/sysconfig/ganesha
 The log files are written at /var/log/ganesha.log 
