@@ -1,5 +1,5 @@
 # NFS-Ganesha #
-[NFS-Ganesha](https://github.com/nfs-ganesha/nfs-ganesha/) is a user-mode file server for NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2). It supports various File System Abstraction Layers (FSAL).Deepsea supports deployment of NFS-Ganesha for Ceph and RGW FSAL. 
+[NFS-Ganesha](https://github.com/nfs-ganesha/nfs-ganesha/) is a user-mode file server for NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2). It supports various File System Abstraction Layers (FSAL). Deepsea supports deployment of NFS-Ganesha for Ceph and RGW FSAL. 
 
 ## Prerequisite ##
 * NFS-Ganesha version 2.5-dev7 or higher.
@@ -7,7 +7,7 @@
   
 ## Available Role ##
 Deepsea provides a default “ganesha” role.
-Its possible to create your own [custom roles](#custom-roles#) for more flexibility.
+Its possible to create your own [custom roles](#custom-roles) for more flexibility.
 
 ## Configuration file ##
 NFS-Ganesha requires a (configuration file)[https://github.com/nfs-ganesha/nfs-ganesha/wiki/Configurationfile].
